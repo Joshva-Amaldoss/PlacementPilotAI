@@ -1,0 +1,12 @@
+Placement Preparation Tips
+
+1. Maintain CGPA above 8.0 whenever possible.
+2. Practice Data Structures and Algorithms daily.
+3. Build at least 2-3 strong projects.
+4. Prepare HR interview questions.
+5. Practice aptitude and reasoning.
+6. Improve communication skills.
+7. Create an ATS-friendly resume.
+8. Learn Git, GitHub, SQL and one programming language deeply.
+9. Participate in hackathons and coding contests.
+10. Stay consistent and apply for internships.

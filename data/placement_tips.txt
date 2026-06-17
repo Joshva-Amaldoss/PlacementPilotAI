@@ -1,0 +1,10 @@
+1. Network with alumni and professionals on LinkedIn.
+2. Master Data Structures and Algorithms (DSA) - it's the core of technical interviews.
+3. Keep your resume to a single page if you're a student.
+4. Practice mock interviews with friends or using AI tools.
+5. Build at least 2-3 high-quality projects related to your target role.
+6. Prepare STAR method answers for behavioral questions.
+7. Don't ignore soft skills; communication is key.
+8. Research the company thoroughly before the interview.
+9. Stay consistent with your coding practice (LeetCode, HackerRank).
+10. Apply early for internships and full-time roles.

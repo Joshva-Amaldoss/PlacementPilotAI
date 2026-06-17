@@ -1,0 +1,10 @@
+- Use a clean, professional template (e.g., Jake's Resume).
+- Include links to your GitHub, Portfolio, and LinkedIn.
+- Use action verbs (e.g., Developed, Optimized, Led).
+- Quantify your achievements (e.g., Improved performance by 20%).
+- Tailor your resume for every job description.
+- Use a maximum of 3-4 bullet points per project/experience.
+- Check for spelling and grammar errors multiple times.
+- Ensure your contact information is correct.
+- List your technical skills clearly (Languages, Frameworks, Tools).
+- Focus on what you *achieved*, not just what you *did*.

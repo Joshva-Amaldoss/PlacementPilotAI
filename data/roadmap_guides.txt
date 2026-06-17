@@ -1,0 +1,10 @@
+# Placement Preparation Roadmap
+- Days 1-10: Revisiting Fundamentals (OS, DBMS, Networking) and basic DSA (Arrays, Strings).
+- Days 11-20: Advanced DSA (Trees, Graphs, DP) and starting Aptitude practice.
+- Days 21-30: Project refinement and Resume building.
+- Days 31-45: System Design basics and intensive Mock Interviews.
+- Days 46-60: Company-specific preparation and revision.
+- Days 61-90: Active applying, networking, and final interview drills.
+- Focus on consistency and quality over quantity.
+- Solve at least 2-3 medium/hard problems daily.
+- Review your notes every weekend.

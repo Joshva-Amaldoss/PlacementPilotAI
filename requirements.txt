@@ -1,0 +1,12 @@
+streamlit
+openai
+pandas
+numpy
+scikit-learn
+python-dotenv
+plotly
+reportlab
+python-docx
+PyPDF2
+streamlit-lottie
+requests

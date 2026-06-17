@@ -1,0 +1,12 @@
+- Tell me about yourself.
+- Why do you want to join this company?
+- What are your strengths and weaknesses?
+- Explain a challenging technical problem you solved.
+- What is the difference between a process and a thread?
+- Explain the concept of OOP: Polymorphism, Inheritance, Encapsulation, Abstraction.
+- How do you handle conflict in a team?
+- Where do you see yourself in 5 years?
+- Explain the CAP theorem in databases.
+- What is a primary key and a foreign key?
+- Describe the SDLC phases.
+- How do you optimize a slow database query?
