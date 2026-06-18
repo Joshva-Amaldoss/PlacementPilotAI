@@ -524,9 +524,9 @@ if "mobile_menu" not in st.session_state:
 if st.button("☰ Menu"):
     st.session_state.mobile_menu = not st.session_state.mobile_menu
 
-with st.expander("📱 Navigation Menu", expanded=True):
+if st.session_state.mobile_menu:
 
-    page = st.radio(
+    selected_page = st.radio(
         "Choose Page",
         [
             "📊 Dashboard",
@@ -541,6 +541,12 @@ with st.expander("📱 Navigation Menu", expanded=True):
         ],
         key="mobile_nav"
     )
+
+    page = selected_page
+
+    if st.button("Go"):
+        st.session_state.mobile_menu = False
+        st.rerun()
 
 # Pages
 if page == "📊 Dashboard":
