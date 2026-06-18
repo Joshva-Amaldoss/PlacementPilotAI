@@ -281,14 +281,6 @@ with st.sidebar:
         "📈 My Activity",
         "👑 Admin Dashboard"
     ])
-
-    #if st.session_state.current_user == "admin":
-     #   pages.append("👑 Admin Dashboard")
-
-    #page = st.radio(
-     #   "Navigation",
-      #  pages
-    #)
     
     st.divider()
    # Dark Mode Toggle
@@ -525,6 +517,30 @@ def metric_card(label, value):
         <div class="metric-value">{value}</div>
     </div>
     """, unsafe_allow_html=True)
+
+if "mobile_menu" not in st.session_state:
+    st.session_state.mobile_menu = False
+
+if st.button("☰ Menu"):
+    st.session_state.mobile_menu = not st.session_state.mobile_menu
+
+with st.expander("📱 Navigation Menu", expanded=True):
+
+    page = st.radio(
+        "Choose Page",
+        [
+            "📊 Dashboard",
+            "🔍 Skill Analyzer",
+            "🎯 Placement Roadmap",
+            "💡 Project Mentor",
+            "📄 Resume Analyzer",
+            "🎙️ Interview Assistant",
+            "💬 Career Mentor Chat",
+            "📈 My Activity",
+            "👑 Admin Dashboard"
+        ],
+        key="mobile_nav"
+    )
 
 # Pages
 if page == "📊 Dashboard":
