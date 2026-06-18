@@ -51,6 +51,7 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
+
 # Session State Initialization
 if 'profile' not in st.session_state:
     st.session_state.profile = {
@@ -187,7 +188,7 @@ if not st.session_state.logged_in:
 
         with tab1:
 
-            username = st.text_input("Username")
+            email = st.text_input("Email")
 
             password = st.text_input(
                 "Password",
@@ -198,19 +199,20 @@ if not st.session_state.logged_in:
     use_container_width=True):
 
                 user = login_user(
-                    username,
+                    email,
                     password
                 )
 
                 if user:
 
                     st.session_state.logged_in = True
-                    st.session_state.current_user = username
+                    st.session_state.current_user = user[1]   # username
+                    st.session_state.current_email = user[2]  # email
 
                     st.rerun()
 
                 else:
-                    st.error("Invalid username or password")
+                    st.error("Invalid email or password")
 
         with tab2:
 
@@ -232,21 +234,25 @@ if not st.session_state.logged_in:
 
             if st.button("Register"):
 
-                success, msg = register_user(
-                    reg_username,
-                    reg_email,
-                    reg_password
-                )
+                if not reg_email.endswith("@gmail.com"):
+                    st.error("Please enter a valid Gmail address")
 
-                if success:
-                    st.success(msg)
                 else:
-                    st.error(msg)
+                    success, msg = register_user(
+                        reg_username,
+                        reg_email,
+                        reg_password
+                    )
 
+                    if success:
+                        st.success("Registration successful. Please login.")
+                    else:
+                        st.error(msg)
     st.stop()
 
 # Sidebar Navigation
 with st.sidebar:
+    
     st.title("🚀 PlacementPilot AI")
 
     st.success(
@@ -480,12 +486,7 @@ button[kind="secondary"] {
 
 .block-container {
     padding-top: 0rem !important;
-}
-
-[data-testid="stToolbar"] {
-    display: none;
-}
-                
+}           
 
     </style>
     """, unsafe_allow_html=True)    
@@ -493,22 +494,22 @@ button[kind="secondary"] {
 st.markdown("""
 <style>
 
-/* Remove Streamlit top bar */
+/* Keep header visible */
 header[data-testid="stHeader"] {
-    display: none;
+    background: transparent;
 }
 
-/* Remove top spacing */
+/* Remove extra top padding */
 .block-container {
     padding-top: 0rem !important;
 }
 
-/* Remove toolbar */
+/* Hide toolbar only */
 [data-testid="stToolbar"] {
     display: none !important;
 }
 
-/* Remove deploy button area */
+/* Hide decoration */
 [data-testid="stDecoration"] {
     display: none !important;
 }
@@ -864,6 +865,8 @@ elif page == "🎙️ Interview Assistant":
 
 elif page == "💬 Career Mentor Chat":
     st.title("Career Mentor Chat")
+
+    
     
     for msg in st.session_state.chat_history:
         with st.chat_message(msg["role"]):
@@ -877,7 +880,15 @@ elif page == "💬 Career Mentor Chat":
         with st.chat_message("assistant"):
             if ai_engine.is_online:
                 full_history = "\n".join([f"{m['role']}: {m['content']}" for m in st.session_state.chat_history])
-                response = ai_engine.get_completion(f"History:\n{full_history}\n\nUser: {prompt}", system_prompt="You are a wise career mentor.")
+                response = ai_engine.get_completion(f"History:\n{full_history}\n\nUser: {prompt}", system_prompt="""
+                        You are PlacementPilot AI.
+
+                        You are an expert career mentor helping engineering students prepare for placements.
+
+                        Give practical advice, roadmap guidance, interview preparation tips, resume suggestions, and career planning.
+
+                        Keep answers structured with bullet points and actionable steps.
+                        """)
             else:
                 response = """
             🚀 Career Mentor (Offline Mode)
@@ -929,7 +940,7 @@ elif page == "📈 My Activity":
 
 elif page == "👑 Admin Dashboard":
 
-    if st.session_state.current_user != "admin":
+    if st.session_state.current_email != "jozva2oo5@gmail.com":
         st.error("⛔ Access Denied")
         st.stop()
 

@@ -29,18 +29,18 @@ def register_user(username, email, password):
     except Exception as e:
         return False, str(e)
 
-def login_user(username, password):
+def login_user(email, password):
     conn = get_connection()
     cursor = conn.cursor()
 
     cursor.execute(
         """
         SELECT * FROM users
-        WHERE username=?
+        WHERE email=?
         AND password_hash=?
         """,
         (
-            username,
+            email,
             hash_password(password)
         )
     )
